@@ -5,3 +5,6 @@ This document lays out the detailed requirements for implementing a cockpit repo
 * Implementation requirements
 * Expected solution
 
+## Background
+### Manufacturing plant and process
+### Plant operations and relevance of data
