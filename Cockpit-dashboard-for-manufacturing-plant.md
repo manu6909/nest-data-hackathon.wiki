@@ -21,18 +21,116 @@ As a manufacturing plant for ABC corporation operating at Kerala, we are trying 
 ### Data source details and schema
 **item**
 
+```
 Description : Item metadata details
-Data format : 
+
+Data format : Parquet file
+
+Header availability in file : N/A
+
 Schema : 
 
-**warehouse**
+```
+**warehouse entry**
 
+```
 Description : Warehouse inventory details
-Data format : 
+
+Data format : Comma separated
+
+Header availability in file : No
+
 Schema : 
 
-**production**
+```
 
-Description : Warehouse production details
-Data format : 
+**production bom line**
+
+```
+Description : Production details
+
+Data format : Tab separated file
+
+Header availability in file : Yes
+
 Schema : 
+
+```
+
+**plans shift wise**
+
+```
+Description : Planned production shift wise
+
+Data format : Pipe separated file
+
+Header availability in file : Yes
+
+Schema : 
+
+```
+
+**results**
+
+```
+Description : Actual production
+
+Data format : Comma separated file
+
+Header availability in file : No
+
+Schema : 
+
+```
+
+**routing stages**
+
+```
+Description : Stage details in production
+
+Data format : Parquet
+
+Header availability in file : N/A
+
+Schema : 
+
+```
+
+**work orders**
+
+```
+Description : Work order details
+
+Data format : Tab separated file
+
+Header availability in file : No
+
+Schema : 
+
+```
+
+**items**
+
+```
+Description : Production item details
+
+Data format : Unstructured binary
+
+Header availability in file : N/A
+
+Schema : 
+
+```
+
+**temperature reading**
+
+```
+Description : Temperature sensor data
+
+Data format : JSON
+
+Header availability in file : N/A
+
+Schema : 
+
+```
