@@ -20,14 +20,19 @@ As a manufacturing plant for ABC corporation operating at Kerala, we are trying 
 ## Implementation details
 ### Data source details and schema
 **item**
+
 Description : Item metadata details
 Data format : 
 Schema : 
+
 **warehouse**
+
 Description : Warehouse inventory details
 Data format : 
 Schema : 
+
 **production**
+
 Description : Warehouse production details
 Data format : 
 Schema : 
