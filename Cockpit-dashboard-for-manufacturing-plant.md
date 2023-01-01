@@ -81,9 +81,9 @@ Data format : Comma separated file
 Header availability in file : No
 
 Schema : 
+Id | Status | BoardId | BatchId | WorkOrderId | RoutingStageId | RoutingStageName | Operator | Deviation | InspectionDate | LastModifiedDate | ReInspectionNeeded | PreviouslySannedBoards | RoutingStatus | CavityID | SubWorkCenter | StationCode | StationName | TrayId | AssetSubNodeId | CollectionId | Company | Division
 
 ```
-
 **routing stages**
 
 ```
@@ -94,9 +94,9 @@ Data format : Parquet
 Header availability in file : N/A
 
 Schema : 
+Id | BatchId | WorkOrderId | PlacementOpportunities | TerminationOpportunities | AssemblyOpportunities | ComponentOpportunities | UpperLimit | DisplayOrder | OperationNo | NextOperationNo | PreviousOperationNo | Name | EstimatedTime | OnlineInspection | ICTStage | ProcessCheck | QAPercentage | HasSA | saValidationMethod | Surface | InspectionMode | TrayReleasingStage | TimeLineStartStage | TimeLineActionMode | TimeLineActionInstance | AutoRejectLimit | ReRoutingActionStage | OfflineAction | OfflineProcessDuration | TimeLineDuration | PCBStarting | CleaningDelay | ReRoutingStage | AOIStage | IsMachineTraceabilityRequired | QaAfterRework | CustomerSerialNumberCheck | UsrLckOnError | IsOptionalStage | QASamplingMethod | QASamplingValueType | NoOfAllowedFailure | ReRoutingStageOnReWork | ReRoutingMethod | IsCheckListRequired | OutputQuantity | StartTime | EndTime | IdleTime | DelayTime | Started | EcnStage | PostedQuantity | StageStartTime | HaveDeviation | IsXmlExportRequired | XmlFilePath | IsWCQualifyReq | IsImeiNumberRequired | MSDDetails_Id | ReworkStationOnRework | ReworkStationDefect | ReworkOrDebugLimit | EDIReportRequired | EDIReportFormat | RecleaningAcceptLimit | Company | Division
 
 ```
-
 **work orders**
 
 ```
@@ -107,9 +107,9 @@ Data format : Tab separated file
 Header availability in file : No
 
 Schema : 
+Id | ItemId | LineNo | Description | Quantity | Started | StartDate | EndDate | EcnNo | EcnQunatity | EcnStatus | ProductRevision | PlannedStartDate | PlannedEndDate | Isblocked | BlockedDate | BlockedBy | BatchProceedStatus | WorkOrderClosureStatus | ShortClosedQuantity | CreationDate | DysonPONumber | CustomerSKUNumber | RoutingVersionId | RoutingHeaderId | ERPClosureStatus | FeederReloadLockRequired | MSDLockRequired | UnitPrice | AllowCustomerRefNoRepetition | Company | Division
 
 ```
-
 **items**
 
 ```
@@ -120,9 +120,9 @@ Data format : Unstructured binary
 Header availability in file : N/A
 
 Schema : 
+Id | Description | Modality | Revision | BaseUOM | Batch_Management | SerialNumber_Profile | ShelfLife | ShelfLife_Date | MSD | Item_Category | MSLDetails
 
 ```
-
 **temperature reading**
 
 ```
@@ -133,5 +133,6 @@ Data format : JSON
 Header availability in file : N/A
 
 Schema : 
+{"plant_name": string, "lane_number": string, "timestamp": string, "temperature": string, "component_info": {"component_type": string, "component_manufacturer": string}}
 
 ```
