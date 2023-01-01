@@ -141,4 +141,6 @@ Schema :
 * For delimited files (comma, pipe and tab), the order of columns in the data source is same as the order specified in schema
 * Data types for delimited files can be assigned while parsing
 * For `items` data source, the data is unstructured byte array. This means that the data needs to be parsed with custom logic with keeping below details in mind
- * 
+> 1. The message always starts with character 'C' followed by some digits. Once the digits end, then till character 'U', it is the ID
+> 2. Revision is always prefixed with 0.1 but the characters before that can change (example: It can be kls0.1<Revision> or hhdk0.1<Revision>
+> 3. SerialNumber_Profile can start with date values in formats (yyyy-MM-dd mm:hh:ss, dd/MM/yyyy mm:hh:ss, yyyyMMdd mm-hh-ss)
