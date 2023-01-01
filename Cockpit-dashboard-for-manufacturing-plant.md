@@ -29,6 +29,7 @@ Data format : Parquet file
 Header availability in file : N/A
 
 Schema : 
+No_ | No_ 2 | Description | Search Description | Description 2 | Base Unit of Measure | Price Unit Conversion | Type | Inventory Posting Group | Shelf No_ | Item Disc_ Group | Allow Invoice Disc_ | Statistics Group | Commission Group | Unit Price | Price_Profit Calculation | Profit _ | Costing Method | Unit Cost | Standard Cost
 
 ```
 **warehouse entry**
@@ -41,9 +42,9 @@ Data format : Comma separated
 Header availability in file : No
 
 Schema : 
+Entry No_ | Journal Batch Name | Line No_ | Registering Date | Location Code | Zone Code | Bin Code | Description | Item No_ | Quantity | Qty_ (Base) | Source Type | Source Subtype | Source No_ | Source Line No_ | Source Subline No_ | Source Document | Source Code | Reason Code | No_ Series | Bin Type Code | Cubage | Weight | Journal Template Name | Whse_ Document No_ | Whse_ Document Type | Whse_ Document Line No_ | Entry Type | Reference Document | Reference No_ | User ID | Variant Code | Qty_ per Unit of Measure | Unit of Measure Code | Serial No_ | Lot No_ | Warranty Date | Expiration Date | Phys Invt Counting Period Code | Phys Invt Counting Period Type | Dedicated | Company | Division
 
 ```
-
 **production bom line**
 
 ```
@@ -54,9 +55,9 @@ Data format : Tab separated file
 Header availability in file : Yes
 
 Schema : 
+Production BOM No_ | Version Code | Line No_ | Type | No_ | Description | Unit of Measure Code | Quantity | Position | Position 2 | Position 3 | Lead-Time Offset | Routing Link Code | Scrap _ | Variant Code | Starting Date | Ending Date | Length | Width | Weight | Depth | Calculation Formula | Quantity per | Principal Input | Company | Division
 
 ```
-
 **plans shift wise**
 
 ```
@@ -67,9 +68,9 @@ Data format : Pipe separated file
 Header availability in file : Yes
 
 Schema : 
+ID | Item No. | Date | Shift | Station | Hour | Quantity | Line Leader | Bay | DivisionId | CreationDateTime | BreakTime | WorkOrderId | Company | Division
 
 ```
-
 **results**
 
 ```
