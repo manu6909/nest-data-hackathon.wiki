@@ -165,7 +165,7 @@ Schema :
 **Component temperature**
 
 > 1. In last 10 minutes, which component types had temperature value reported more than 50
-> 2. Per lane, which component reported highest temperature and how does it vary from temperature reported by other components in the same lane
+> 2. Per lane, which component reported highest temperature and how does it vary from temperature reported by other components in the same lane for the last 30 mins
 
 **Data source mapping**
 
