@@ -136,7 +136,7 @@ Schema :
 {"plant_name": string, "lane_number": string, "timestamp": string, "temperature": string, "component_info": {"component_type": string, "component_manufacturer": string}}
 
 ```
-### Additional details
+### Additional details on input data
 * The data format for each of the above data sources are mentioned clearly which should be enough to parse the data. This is applicable for comma delimited/pipe delimited/tab delimited/parquet/json files
 * For delimited files (comma, pipe and tab), the order of columns in the data source is same as the order specified in schema
 * Data types for delimited files can be assigned while parsing
@@ -144,3 +144,37 @@ Schema :
 > 1. The message always starts with character 'C' followed by some digits. Once the digits end, then till character 'U', it is the ID
 > 2. Revision is always prefixed with 0.1 but the characters before that can change (example: It can be kls0.1<Revision> or hhdk0.1<Revision>
 > 3. SerialNumber_Profile can start with date values in formats (yyyy-MM-dd mm:hh:ss, dd/MM/yyyy mm:hh:ss, yyyyMMdd mm-hh-ss)
+* All data sources except for the temperature sensor data are batch. Which means that new data will be published in periodic intervals. In this case it is daily 8:00 AM IST. The data will be published to an AWS S3 location from where the data pipeline should ingest it.
+* Temperature sensor data is real-time and will be pushed to an Apache Kafka topic continuously. Data pipeline should ingest it from there
+
+### Final reports need to be generated from the data
+
+**Operations Management**
+
+> 1. Plan vs Actual production daily numbers per hour
+> 2. Production lanes where actual production is the most (Top 10) per day (last 7 days)
+
+
+**SC Supply chain**
+
+> 1. How is inventory value distributed across different categories
+> 2. What are the top 10 inventory categories w.r.t value
+> 3. How is inventory aging
+> 4. How is inventory value distributed across different bins
+
+**Component temperature**
+
+> 1. In last 10 minutes, which component types had temperature value reported more than 50
+> 2. Per lane, which component reported highest temperature and how does it vary from temperature reported by other components in the same lane
+
+**Data source mapping**
+
+## Solution expectation
+* Should implement the data lake house architecture along with medallion structure for data layers
+* SLA requirements for real-time temperature data is 1 min. Which means the data should reflect in the report within 1 min after generation
+* Apache spark based data processing application is expected to be delivered
+* Spark application can be built using any supported languages, but code must adhere best coding practices along with proper unit test cases
+* Application can be demoed in local machine but should be deployment ready in a cluster
+* High-level architecture should be presented
+* Failure handling and recovery should be guaranteed without data loss
+* Application code and other dependent artifacts should be pushed to this repository as branches with format `feature/<your-team-name>`
