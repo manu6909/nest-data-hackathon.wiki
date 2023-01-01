@@ -37,7 +37,7 @@ No_ | No_ 2 | Description | Search Description | Description 2 | Base Unit of Me
 ```
 Description : Warehouse inventory details
 
-Data format : Comma separated
+Data format : Comma delimited
 
 Header availability in file : No
 
@@ -50,7 +50,7 @@ Entry No_ | Journal Batch Name | Line No_ | Registering Date | Location Code | Z
 ```
 Description : Production details
 
-Data format : Tab separated file
+Data format : Tab delimited
 
 Header availability in file : Yes
 
@@ -63,7 +63,7 @@ Production BOM No_ | Version Code | Line No_ | Type | No_ | Description | Unit o
 ```
 Description : Planned production shift wise
 
-Data format : Pipe separated file
+Data format : Pipe delimited
 
 Header availability in file : Yes
 
@@ -76,7 +76,7 @@ ID | Item No. | Date | Shift | Station | Hour | Quantity | Line Leader | Bay | D
 ```
 Description : Actual production
 
-Data format : Comma separated file
+Data format : Comma delimited
 
 Header availability in file : No
 
@@ -102,7 +102,7 @@ Id | BatchId | WorkOrderId | PlacementOpportunities | TerminationOpportunities |
 ```
 Description : Work order details
 
-Data format : Tab separated file
+Data format : Tab delimited
 
 Header availability in file : No
 
@@ -119,8 +119,8 @@ Data format : Unstructured binary
 
 Header availability in file : N/A
 
-Schema : 
-Id | Description | Modality | Revision | BaseUOM | Batch_Management | SerialNumber_Profile | ShelfLife | ShelfLife_Date | MSD | Item_Category | MSLDetails
+Data pattern: 
+C021I<ID>UU-<Description>nxklh2022<Modality>-kls0.1<Revision>\\R$$<BaseUOM>plantxi12<Batch_Management>2022-12-08 11:01:15<SerialNumber_Profile>k8<ShelfLife>bHM<ShelfLife_Date>--<MSD>P011<Item_Category>MD<MSLDetails>
 
 ```
 **temperature reading**
@@ -136,3 +136,9 @@ Schema :
 {"plant_name": string, "lane_number": string, "timestamp": string, "temperature": string, "component_info": {"component_type": string, "component_manufacturer": string}}
 
 ```
+### Additional details
+* The data format for each of the above data sources are mentioned clearly which should be enough to parse the data. This is applicable for comma delimited/pipe delimited/tab delimited/parquet/json files
+* For delimited files (comma, pipe and tab), the order of columns in the data source is same as the order specified in schema
+* Data types for delimited files can be assigned while parsing
+* For `items` data source, the data is unstructured byte array. This means that the data needs to be parsed with custom logic with keeping below details in mind
+ * 
