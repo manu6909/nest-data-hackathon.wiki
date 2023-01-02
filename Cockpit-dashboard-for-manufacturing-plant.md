@@ -170,7 +170,7 @@ Schema :
 **Data source mapping and logic**
 * Operations Management
 
-> * Needed data sources: 
+> * Needed data sources: `plans shift wise`, `results`, `routing stages`, `work orders`, `items`
 
 > Step 1. Planned production, date, hour and lane values come from source `plans shift wise`. Planned production metric comes from column `Quantity`, date comes from column `Date`, hour comes from `Hour` column from which hour value alone needs to be extracted and lane comes from `Bay` column. 
 
