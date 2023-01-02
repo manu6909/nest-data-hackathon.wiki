@@ -169,12 +169,19 @@ Schema :
 
 **Data source mapping and logic**
 * Operations Management
+
 > * Needed data sources: 
+
 > Step 1. Planned production, date, hour and lane values come from source `plans shift wise`. Planned production metric comes from column `Quantity`, date comes from column `Date`, hour comes from `Hour` column from which hour value alone needs to be extracted and lane comes from `Bay` column. 
+
 > Step 2: `results` and `routing stages` should be combined using common columns `RoutingStageId` (from `results`) and `Id` (from  `routing stages`) to get the records which are present in both the data sources. 
+
 > Step 3: Output of above step2 is taken and combined with `work orders` on common columns `WorkOrderId` (from `routing stages`) and `Id` (from `work orders`). Here all records from step2 should be used even if there are no matching in `work orders`. In addition to this, records with values for column `Surface ` in step 2 should be ignored if it is not equal to 1
+
 > Step 4: The next step is to calculate the actual production from output of step 3. The actual production is count of `BoardId` across unique combination of `ItemId`, `SubWorkCenter`, `LastModifiedDate` (converted to hour value) and `LastModifiedDate`(converted to date value)
+
 > Step 5: Finally, the output of Step4 is combined with `plans shift wise` using common column values `ItemId`, `SubWorkCenter`, `LastModifiedDate` (converted to hour value), `LastModifiedDate` (converted to date value) [All these 4 columns from Step 4 output] and `ItemNo`, `Station`, `Hour` (converted to hour value), `Date` (converted to date value) [All these 4 columns from Step `plans shift wise`]
+
 ## Solution expectation
 * Should implement the data lake house architecture along with medallion structure for data layers
 * SLA requirements for real-time temperature data is 1 min. Which means the data should reflect in the report within 1 min after generation
