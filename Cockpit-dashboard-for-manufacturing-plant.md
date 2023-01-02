@@ -177,4 +177,4 @@ Schema :
 * Application can be demoed in local machine but should be deployment ready in a cluster with provision to scale with data volume increase
 * High-level architecture should be presented
 * Failure handling and recovery should be guaranteed without data loss
-* Application code and other dependent artifacts should be pushed to this repository as branches with format `feature/<your-team-name>` with proper README or user guide
+* You can fork the repository [nest-data-hackathon](https://github.com/manu6909/nest-data-hackathon) and push application code and other dependent artifacts in your respective forks.
