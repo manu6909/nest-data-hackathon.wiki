@@ -29,7 +29,7 @@ Data format : Parquet file
 Header availability in file : N/A
 
 Schema : 
-No_ | No_ 2 | Description | Search Description | Description 2 | Base Unit of Measure | Price Unit Conversion | Type | Inventory Posting Group | Shelf No_ | Item Disc_ Group | Allow Invoice Disc_ | Statistics Group | Commission Group | Unit Price | Price_Profit Calculation | Profit _ | Costing Method | Unit Cost | Standard Cost
+No_ | No_ 2 | Description | Search Description | Description 2 | Base Unit of Measure | Price Unit Conversion | Type | Inventory Posting Group | Shelf No_ | Item Disc_ Group | Allow Invoice Disc_ | Statistics Group | Commission Group | Unit Price | Price_Profit Calculation | Profit _ | Costing Method | Unit Cost | Standard Cost | Quoted Price(INR) | Quoted Price(FCY) | Quoted Currency | Standard Cost_ | Production BOM No_
 
 ```
 **warehouse entry**
