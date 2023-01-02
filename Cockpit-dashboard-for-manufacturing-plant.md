@@ -149,20 +149,20 @@ Schema :
 
 ### Final reports need to be generated from the data
 
-**Operations Management**
+**Report 1 : Operations Management (batch report)**
 
 > 1. Plan vs Actual production daily numbers per hour
-> 2. Production lanes where actual production is the most (Top 10) per day (last 7 days)
+> 2. Items where actual production is the most (Top 10) per day (last 7 days), with item description
 
 
-**SC Supply chain**
+**Report 2 : SC Supply chain (batch report)**
 
 > 1. How is inventory value distributed across different categories
 > 2. What are the top 10 inventory categories w.r.t value
 > 3. How is inventory aging
 > 4. How is inventory value distributed across different bins
 
-**Component temperature**
+**Report 3 : Component temperature (real-time report)**
 
 > 1. In last 10 minutes, which component types had temperature value reported more than 50
 > 2. Per lane, which component reported highest temperature and how does it vary from temperature reported by other components in the same lane for the last 30 mins
@@ -170,7 +170,7 @@ Schema :
 **Data source mapping and logic**
 * Operations Management
 
-> * Needed data sources: `plans shift wise`, `results`, `routing stages`, `work orders`, `items`
+> Needed data sources: `plans shift wise`, `results`, `routing stages`, `work orders`, `items`
 
 > Step 1. Planned production, date, hour and lane values come from source `plans shift wise`. Planned production metric comes from column `Quantity`, date comes from column `Date`, hour comes from `Hour` column from which hour value alone needs to be extracted and lane comes from `Bay` column. 
 
@@ -180,8 +180,26 @@ Schema :
 
 > Step 4: The next step is to calculate the actual production from output of step 3. The actual production is count of `BoardId` across unique combination of `ItemId`, `SubWorkCenter`, `LastModifiedDate` (converted to hour value) and `LastModifiedDate`(converted to date value)
 
-> Step 5: Finally, the output of Step4 is combined with `plans shift wise` using common column values `ItemId`, `SubWorkCenter`, `LastModifiedDate` (converted to hour value), `LastModifiedDate` (converted to date value) [All these 4 columns from Step 4 output] and `ItemNo`, `Station`, `Hour` (converted to hour value), `Date` (converted to date value) [All these 4 columns from Step `plans shift wise`]
+> Step 5: Finally, the output of Step4 is combined with `plans shift wise` using common column values `ItemId`, `SubWorkCenter`, `LastModifiedDate` (converted to hour value), `LastModifiedDate` (converted to date value) [All these 4 columns are from Step 4 output] and `ItemNo`, `Station`, `Hour` (converted to hour value), `Date` (converted to date value) [All these 4 columns are from Step `plans shift wise`]
 
+* SC Supply chain
+
+> Needed data sources: `item`, `warehouse entry`, `production bom line`
+
+> Step 1: 
+
+> Step 2: 
+
+> Step 3: 
+
+> Step 4: 
+
+* Component temperature
+
+> Needed data sources: `Temperature sensor data`
+
+> Reports can be generated from this single source
+ 
 ## Solution expectation
 * Should implement the data lake house architecture along with medallion structure for data layers
 * SLA requirements for real-time temperature data is 1 min. Which means the data should reflect in the report within 1 min after generation
