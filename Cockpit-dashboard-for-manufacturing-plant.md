@@ -154,7 +154,7 @@ Schema :
 **Report 1 : Operations Management (batch report)**
 
 > 1. Plan vs Actual production daily numbers per hour
-> 2. Items where actual production is the most (Top 10) per day (last 7 days), with item description
+> 2. Items where actual production is the most (Top 10) per day (last 7 days), along with item description
 
 
 **Report 2 : SC Supply chain (batch report)**
@@ -182,7 +182,9 @@ Schema :
 
 > Step 4: The next step is to calculate the actual production from output of step 3. The actual production is count of `BoardId` across unique combination of `ItemId`, `SubWorkCenter`, `LastModifiedDate` (converted to hour value) and `LastModifiedDate`(converted to date value)
 
-> Step 5: Finally, the output of Step4 is combined with `plans shift wise` using common column values `ItemId`, `SubWorkCenter`, `LastModifiedDate` (converted to hour value), `LastModifiedDate` (converted to date value) [All these 4 columns are from Step 4 output] and `ItemNo`, `Station`, `Hour` (converted to hour value), `Date` (converted to date value) [All these 4 columns are from Step `plans shift wise`]
+> Step 5: Now, the output of Step4 is combined with `plans shift wise` using common column values `ItemId`, `SubWorkCenter`, `LastModifiedDate` (converted to hour value), `LastModifiedDate` (converted to date value) [All these 4 columns are from Step 4 output] and `ItemNo`, `Station`, `Hour` (converted to hour value), `Date` (converted to date value) [All these 4 columns are from Step `plans shift wise`]
+
+> Step 6: Finally, the output of Step5 is combined with `items` data source to identify the item description
 
 * SC Supply chain
 
