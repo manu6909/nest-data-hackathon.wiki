@@ -117,7 +117,7 @@ Id | ItemId | LineNo | Description | Quantity | Started | StartDate | EndDate | 
 ```
 Description : Production item details
 
-Data format : Unstructured binary
+Data format : Unstructured string
 
 Header availability in file : N/A
 
@@ -148,6 +148,7 @@ Schema :
 > 3. SerialNumber_Profile can start with date values in formats (yyyy-MM-dd mm:hh:ss, dd/MM/yyyy mm:hh:ss, yyyyMMdd mm-hh-ss)
 * All data sources except for the temperature sensor data are batch. Which means that new data will be published in periodic intervals. In this case it is daily 8:00 AM IST. The data will be published to an AWS S3 location from where the data pipeline should ingest it.
 * Temperature sensor data is real-time and will be pushed to an Apache Kafka topic continuously. Data pipeline should ingest it from there
+* Temperature data is continuously pushed to Kafka topic and can be connected using connection string ``
 
 ### Final reports need to be generated from the data
 
@@ -190,13 +191,13 @@ Schema :
 
 > Needed data sources: `item`, `warehouse entry`, `production bom line`
 
-> Step 1: 
+> Step 1: Find the minimum `Registering Date`, sum of the `Quantity` and first value of `Zone Code` in alphabetical order and difference between `Registering Date` and current date in days from `warehouse entry` over unique combination of `Lot No_`, `Bin Code` and `Item No_`. Remove any records where sum of `Quantity` is less than or equal to 0
 
-> Step 2: 
+> Step 2: Get `No_` column from `production bom line` as well as `item` and combine them together to find the distinct values of `No_` across both the data sources. Please note that the records with empty value for `Production BOM No_` in items table should be ignored before combining the two sources
 
-> Step 3: 
+> Step 3: Output of Step1 is taken and combined with output of Step2 based on columns `Item No_`(Step1) and `No_`(Step2). All the records from Step1 should be used even if there are no matching records in Step2.
 
-> Step 4: 
+> Step 4: Output of Step 3 is combined with `item` table using common columns `Item No_` (Step3 output) and `No_`(`item`). Please make sure that only records with matching columns in both sources should be selected
 
 * Component temperature
 
@@ -213,3 +214,9 @@ Schema :
 * High-level architecture should be presented
 * Failure handling and recovery should be guaranteed without data loss
 * You can fork the repository [nest-data-hackathon](https://github.com/manu6909/nest-data-hackathon) and push application code and other dependent artifacts in your respective forks.
+
+***
+## In case of any clarification, please reach out to our team
+Manu Mukundan ([manu.mukundan@nestgroup.net](mailto:manu.mukundan@nestgroup.net), 7510143408)
+
+Abhijith U Nair ([abhijith.nair@nestgroup.net](mailto:abhijith.nair@nestgroup.net), 9136443541)
