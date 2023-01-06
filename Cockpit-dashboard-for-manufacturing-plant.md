@@ -150,9 +150,9 @@ Data format : JSON
 
 Header availability in file : N/A
 
-Kafka url : 
+Kafka url : ec2-65-0-72-75.ap-south-1.compute.amazonaws.com:9092
 
-Topic name : 
+Topic name : IOTTemperatureStream01
 
 Schema : 
 {"plant_name": string, "lane_number": string, "timestamp": string, "temperature": string, "component_info": {"component_type": string, "component_manufacturer": string}}
