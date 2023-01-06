@@ -24,7 +24,7 @@ As a manufacturing plant for ABC corporation operating at Kerala, we are trying 
 **item**
 
 ```
-Description : Item metadata details
+Description : Gives the lists of all the products /raw materials ,This table holds the inventory
 
 Data format : Parquet file
 
@@ -39,7 +39,7 @@ No_ | No_ 2 | Description | Search Description | Description 2 | Base Unit of Me
 **warehouse entry**
 
 ```
-Description : Warehouse inventory details
+Description : Contains all the transactions of an item coming in the items table
 
 Data format : Comma delimited
 
@@ -54,7 +54,7 @@ Entry No_ | Journal Batch Name | Line No_ | Registering Date | Location Code | Z
 **production bom line**
 
 ```
-Description : Production details
+Description : It gives the bill of entry details of an item which we are manufacturing .It contains what all raw materials required to produce an FG (finished good).
 
 Data format : Tab delimited
 
@@ -69,7 +69,7 @@ Production BOM No_ | Version Code | Line No_ | Type | No_ | Description | Unit o
 **plans shift wise**
 
 ```
-Description : Planned production shift wise
+Description : Monthly/ Daily /weekly/hourly production plan 
 
 Data format : Pipe delimited
 
@@ -84,7 +84,7 @@ ID | Item No. | Date | Shift | Station | Hour | Quantity | Line Leader | Bay | D
 **results**
 
 ```
-Description : Actual production
+Description : Gives the processing details/status of all the serial numbers (boards) against an FG stage /process wise.
 
 Data format : Comma delimited
 
@@ -99,7 +99,7 @@ Id | Status | BoardId | BatchId | WorkOrderId | RoutingStageId | RoutingStageNam
 **routing stages**
 
 ```
-Description : Stage details in production
+Description : Stages coming in the routing. means what all processes to be traversed to become an FG
 
 Data format : Parquet
 
@@ -114,7 +114,7 @@ Id | BatchId | WorkOrderId | PlacementOpportunities | TerminationOpportunities |
 **work orders**
 
 ```
-Description : Work order details
+Description : Details of production /manufacturing lots 
 
 Data format : Tab delimited
 
