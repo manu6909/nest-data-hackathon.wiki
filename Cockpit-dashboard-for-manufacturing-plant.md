@@ -228,7 +228,7 @@ Schema :
 * Should implement the data lake house architecture along with medallion structure for data layers
 * SLA requirements for real-time temperature data is 1 min. Which means the data should reflect in the report within 1 min after generation
 * Apache spark based data processing application is expected to be delivered
-* Spark application can be built using any supported languages, but code must adhere best coding practices along with proper unit test cases
+* Spark application can be built using any supported languages, but code must adhere to best coding practices along with proper unit test cases
 * Application can be demoed in local machine but should be deployment ready in a cluster with provision to scale with data volume increase
 * High-level architecture should be presented
 * Failure handling and recovery should be guaranteed without data loss
