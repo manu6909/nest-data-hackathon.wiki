@@ -30,7 +30,7 @@ Data format : Parquet file
 
 Header availability in file : N/A
 
-File location : s3://hackathon2023/data/Items/Items.txt
+File location : s3a://hackathon2023/data/SCSupplyChain/item/item.parquet
 
 Schema : 
 No_ | No_ 2 | Description | Search Description | Description 2 | Base Unit of Measure | Price Unit Conversion | Type | Inventory Posting Group | Shelf No_ | Item Disc_ Group | Allow Invoice Disc_ | Statistics Group | Commission Group | Unit Price | Price_Profit Calculation | Profit _ | Costing Method | Unit Cost | Standard Cost | Quoted Price(INR) | Quoted Price(FCY) | Quoted Currency | Standard Cost_ | Production BOM No_
@@ -45,7 +45,7 @@ Data format : Comma delimited
 
 Header availability in file : No
 
-File location : s3://hackathon2023/data/warehouse/warehouse.csv
+File location : s3a://hackathon2023/data/SCSupplyChain/warehouse/warehouse.csv
 
 Schema : 
 Entry No_ | Journal Batch Name | Line No_ | Registering Date | Location Code | Zone Code | Bin Code | Description | Item No_ | Quantity | Qty_ (Base) | Source Type | Source Subtype | Source No_ | Source Line No_ | Source Subline No_ | Source Document | Source Code | Reason Code | No_ Series | Bin Type Code | Cubage | Weight | Journal Template Name | Whse_ Document No_ | Whse_ Document Type | Whse_ Document Line No_ | Entry Type | Reference Document | Reference No_ | User ID | Variant Code | Qty_ per Unit of Measure | Unit of Measure Code | Serial No_ | Lot No_ | Warranty Date | Expiration Date | Phys Invt Counting Period Code | Phys Invt Counting Period Type | Dedicated | Company | Division
@@ -60,7 +60,7 @@ Data format : Tab delimited
 
 Header availability in file : Yes
 
-File location : s3://hackathon2023/data/production/production.txt
+File location : s3a://hackathon2023/data/SCSupplyChain/production/production.txt
 
 Schema : 
 Production BOM No_ | Version Code | Line No_ | Type | No_ | Description | Unit of Measure Code | Quantity | Position | Position 2 | Position 3 | Lead-Time Offset | Routing Link Code | Scrap _ | Variant Code | Starting Date | Ending Date | Length | Width | Weight | Depth | Calculation Formula | Quantity per | Principal Input | Company | Division
@@ -75,7 +75,7 @@ Data format : Pipe delimited
 
 Header availability in file : Yes
 
-File location : s3://hackathon2023/data/PlansShiftWise/PlansShiftWise.csv
+File location : s3a://hackathon2023/data/OperationsManagement/PlansShiftWise/PlansShiftWise.csv
 
 Schema : 
 ID | Item No. | Date | Shift | Station | Hour | Quantity | Line Leader | Bay | DivisionId | CreationDateTime | BreakTime | WorkOrderId | Company | Division
@@ -90,7 +90,7 @@ Data format : Comma delimited
 
 Header availability in file : No
 
-File location: s3://hackathon2023/data/Results/Results.csv
+File location: s3a://hackathon2023/data/OperationsManagement/Results/Results.csv
 
 Schema : 
 Id | Status | BoardId | BatchId | WorkOrderId | RoutingStageId | RoutingStageName | Operator | Deviation | InspectionDate | LastModifiedDate | ReInspectionNeeded | PreviouslySannedBoards | RoutingStatus | CavityID | SubWorkCenter | StationCode | StationName | TrayId | AssetSubNodeId | CollectionId | Company | Division
@@ -105,7 +105,7 @@ Data format : Parquet
 
 Header availability in file : N/A
 
-File location : s3://hackathon2023/data/RoutingStages/RoutingStages.parquet
+File location : s3a://hackathon2023/data/OperationsManagement/RoutingStages/RoutingStages.parquet
 
 Schema : 
 Id | BatchId | WorkOrderId | PlacementOpportunities | TerminationOpportunities | AssemblyOpportunities | ComponentOpportunities | UpperLimit | DisplayOrder | OperationNo | NextOperationNo | PreviousOperationNo | Name | EstimatedTime | OnlineInspection | ICTStage | ProcessCheck | QAPercentage | HasSA | saValidationMethod | Surface | InspectionMode | TrayReleasingStage | TimeLineStartStage | TimeLineActionMode | TimeLineActionInstance | AutoRejectLimit | ReRoutingActionStage | OfflineAction | OfflineProcessDuration | TimeLineDuration | PCBStarting | CleaningDelay | ReRoutingStage | AOIStage | IsMachineTraceabilityRequired | QaAfterRework | CustomerSerialNumberCheck | UsrLckOnError | IsOptionalStage | QASamplingMethod | QASamplingValueType | NoOfAllowedFailure | ReRoutingStageOnReWork | ReRoutingMethod | IsCheckListRequired | OutputQuantity | StartTime | EndTime | IdleTime | DelayTime | Started | EcnStage | PostedQuantity | StageStartTime | HaveDeviation | IsXmlExportRequired | XmlFilePath | IsWCQualifyReq | IsImeiNumberRequired | MSDDetails_Id | ReworkStationOnRework | ReworkStationDefect | ReworkOrDebugLimit | EDIReportRequired | EDIReportFormat | RecleaningAcceptLimit | Company | Division
@@ -120,7 +120,7 @@ Data format : Tab delimited
 
 Header availability in file : No
 
-File location : s3://hackathon2023/data/Workorders/Workorders.csv
+File location : s3a://hackathon2023/data/OperationsManagement/Workorders/Workorders.csv
 
 Schema : 
 Id | ItemId | LineNo | Description | Quantity | Started | StartDate | EndDate | EcnNo | EcnQunatity | EcnStatus | ProductRevision | PlannedStartDate | PlannedEndDate | Isblocked | BlockedDate | BlockedBy | BatchProceedStatus | WorkOrderClosureStatus | ShortClosedQuantity | CreationDate | DysonPONumber | CustomerSKUNumber | RoutingVersionId | RoutingHeaderId | ERPClosureStatus | FeederReloadLockRequired | MSDLockRequired | UnitPrice | AllowCustomerRefNoRepetition | Company | Division
@@ -135,7 +135,7 @@ Data format : Unstructured string
 
 Header availability in file : N/A
 
-File location : s3://hackathon2023/data/Items/Items.txt
+File location : s3a://hackathon2023/data/OperationsManagement/Items/Items.txt
 
 Data pattern: 
 C021I<ID>UU-<Description>nxklh2022<Modality>-kls0.1<Revision>\\R$$<BaseUOM>plantxi12<Batch_Management>2022-12-08 11:01:15<SerialNumber_Profile>k8<ShelfLife>bHM<ShelfLife_Date>--<MSD>P011<Item_Category>MD<MSLDetails>
